@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Remediation Pipeline — CVE-2007-4559</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark"></span>
+      <span class="brand-name">Remediation Pipeline</span>
+    </div>
+    <div class="topbar-right">
+      <span id="gh-status" class="gh-status"></span>
+      <button id="reset-btn" class="btn btn-ghost" hidden>Reset</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="landing">
+      <div class="brief card">
+        <div class="brief-head">
+          <h1 id="cve-id" class="brief-id">CVE-2007-4559</h1>
+          <span class="sev">Path traversal</span>
+        </div>
+        <dl class="brief-grid">
+          <div><dt>Component</dt><dd id="cve-component"></dd></div>
+          <div><dt>Installed</dt><dd id="cve-pinned"></dd></div>
+          <div><dt>Fixed in</dt><dd id="cve-fixed"></dd></div>
+          <div><dt>Class</dt><dd id="cve-cwe"></dd></div>
+        </dl>
+        <p id="cve-summary" class="brief-summary"></p>
+
+        <div class="run-row">
+          <button id="run-btn" class="btn btn-primary">Run remediation</button>
+          <label class="field">
+            <span>Scenario</span>
+            <select id="scenario-select">
+              <option value="clean">No drift &mdash; Level 1</option>
+              <option value="whitespace">Reformatted &mdash; Level 2</option>
+              <option value="drifted" selected>Refactored &mdash; Level 3</option>
+              <option value="noupstream">No upstream patch &mdash; Level 4</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Inject fault</span>
+            <select id="inject-select">
+              <option value="">None</option>
+              <option value="compile">Syntax error</option>
+              <option value="ineffective">Guard removed</option>
+              <option value="unrelated">Unrelated code touched</option>
+            </select>
+          </label>
+        </div>
+        <p id="llm-mode" class="hint"></p>
+      </div>
+    </section>
+
+    <section id="pipeline" class="pipeline" hidden></section>
+    <div id="outcome" class="outcome" hidden></div>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

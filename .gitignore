@@ -1,0 +1,6 @@
+node_modules/
+.env
+lib/component.js
+lib/.candidate.js
+*.log
+.DS_Store

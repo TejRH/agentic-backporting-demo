@@ -1,0 +1,20 @@
+{
+  "name": "cve-backport-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Agentic CVE backport pipeline \u2014 live demo (CVE-2007-4559 path traversal)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "github:init": "node scripts/init-github-repo.js",
+    "verify": "node scripts/ci-verify.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "tar-stream": "^3.1.7"
+  }
+}
